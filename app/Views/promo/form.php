@@ -1,0 +1,15 @@
+<?= $this->extend('layout/app') ?>
+<?= $this->section('content') ?>
+<?php $editing = !empty($promo); ?>
+<div class="mb-4"><a href="<?= site_url('promo') ?>" class="text-decoration-none text-muted small"><i class="fa-solid fa-arrow-left me-1"></i> Kembali ke promo</a><h1 class="page-title h3 mt-2"><?= esc($title) ?></h1></div>
+<div class="row"><div class="col-xl-8"><div class="card"><div class="card-body p-4"><form method="post" action="<?= $editing ? site_url('promo/' . $promo['id_promo']) : site_url('promo') ?>"><?= csrf_field() ?><?php if ($editing): ?><input type="hidden" name="_method" value="PUT"><?php endif; ?><div class="row g-3">
+<div class="col-md-5"><label class="form-label fw-semibold">Kode Promo</label><input class="form-control" name="kode_promo" value="<?= esc(old('kode_promo', $promo['kode_promo'] ?? '')) ?>" placeholder="Otomatis jika kosong"></div>
+<div class="col-md-7"><label class="form-label fw-semibold">Nama Promo *</label><input class="form-control" name="nama_promo" value="<?= esc(old('nama_promo', $promo['nama_promo'] ?? '')) ?>" required></div>
+<div class="col-md-6"><label class="form-label fw-semibold">Jenis Diskon</label><select class="form-select" name="jenis_diskon"><option value="nominal" <?= old('jenis_diskon', $promo['jenis_diskon'] ?? 'nominal')==='nominal'?'selected':'' ?>>Nominal (Rp)</option><option value="persen" <?= old('jenis_diskon', $promo['jenis_diskon'] ?? '')==='persen'?'selected':'' ?>>Persentase (%)</option></select></div>
+<div class="col-md-6"><label class="form-label fw-semibold">Nilai Diskon *</label><input type="number" min="1" step="1" class="form-control" name="nilai_diskon" value="<?= esc(old('nilai_diskon', $promo['nilai_diskon'] ?? '')) ?>" required></div>
+<div class="col-md-6"><label class="form-label fw-semibold">Minimum Pembelian (Rp)</label><input type="number" min="0" class="form-control" name="minimal_pembelian" value="<?= esc(old('minimal_pembelian', $promo['minimal_pembelian'] ?? 0)) ?>"></div>
+<div class="col-md-6"><label class="form-label fw-semibold">Status</label><select class="form-select" name="status"><option value="aktif" <?= old('status', $promo['status'] ?? 'aktif')==='aktif'?'selected':'' ?>>Aktif</option><option value="nonaktif" <?= old('status', $promo['status'] ?? '')==='nonaktif'?'selected':'' ?>>Nonaktif</option></select></div>
+<div class="col-md-6"><label class="form-label fw-semibold">Tanggal Mulai</label><input type="date" class="form-control" name="tanggal_mulai" value="<?= esc(old('tanggal_mulai', $promo['tanggal_mulai'] ?? '')) ?>"></div>
+<div class="col-md-6"><label class="form-label fw-semibold">Tanggal Selesai</label><input type="date" class="form-control" name="tanggal_selesai" value="<?= esc(old('tanggal_selesai', $promo['tanggal_selesai'] ?? '')) ?>"></div>
+</div><div class="d-flex justify-content-end gap-2 mt-4"><a href="<?= site_url('promo') ?>" class="btn btn-outline-secondary">Batal</a><button class="btn btn-tb">Simpan Promo</button></div></form></div></div></div></div>
+<?= $this->endSection() ?>
